@@ -1989,10 +1989,10 @@ var IS_SNAP = !!window.__SNAPSHOT__; /* 공유용 저장본은 잠그지 않아�
 var PASS = IS_SNAP ? '' : (function () { try { return sessionStorage.getItem(PASS_KEY) || ''; } catch (e) { return ''; } })();
 var LOCKED = !IS_SNAP && !PASS, booted = false;
 var ADS = { html: '', frame: null, busy: false, msg: '' }, MDG = { need: false, msg: '' };
-var PIN = { busy: false, msg: '' }, MD = { url: '', busy: false, direct: false };
+var PIN = { busy: false, msg: '' }, MD = { html: '', busy: false, direct: false };
 function gateFor(v) { return LOCKED || (v === 'ads' ? !ADS.html : !!MD_VIEWS[v] && (MDG.need || MD.busy || snapMdWait())); }
 /* 공유용 저장본: 비밀번호는 파일에 없어요. 열 때 넣으면 MD 사이트에서 바로 받아 이 화면에서 풀어요. */
-function snapMdWait() { return IS_SNAP && !MD.url && !MD.direct; }
+function snapMdWait() { return IS_SNAP && !MD.html && !MD.direct; }
 function drawGate() {
   var ads = LOCKED || CUR_VIEW === 'ads', wait = ads ? ADS.busy || PIN.busy : MD.busy;
   $('gateBtn').disabled = $('gateIn').disabled = wait;
@@ -2014,7 +2014,7 @@ function unlock(v) {
 /* MD 화면 열기: MD 로그인 페이지와 같은 방법으로 이 브라우저에서 잠금을 풀어 보여 줘요. 항상 MD 사이트의 최신 파일을 읽어요.
    MD에 연결 코드가 있거나 로그인 페이지 구조가 바뀌어 풀지 못하면 MD 사이트를 그대로 열어요(비밀번호를 따로 물을 수 있어요). */
 function openMd() {
-  if (MD.busy || MD.url || MD.direct || !PASS) return;
+  if (MD.busy || MD.html || MD.direct || !PASS) return;
   MD.busy = true;
   var api = window.crypto && crypto.subtle, pass = PASS, dec = false;
   fetch(MD_URL, { credentials: 'omit' }).then(function (r) { if (!r.ok) throw Error(); return r.text(); }).then(function (t) {
@@ -2028,11 +2028,28 @@ function openMd() {
     /* MD 화면이 자기 사이트에 있을 때처럼 데이터 주소를 찾게 해요. */
     var fix = '<script>(function(){var f=window.fetch,M=' + JSON.stringify(MD_URL) + ';window.fetch=function(u,o){if(typeof u==="string")u=/^https:\\/\\/bienmade-daily\\.pages\\.dev\\/api\\/price-comments/.test(u)?M+"api/price-comments":new URL(u,M).href;return f.call(window,u,o)}})()<' + '/script>';
     var h = new TextDecoder().decode(d).replace(/<head[^>]*>|<html[^>]*>/i, function (x) { return x + fix; });
-    MD.url = URL.createObjectURL(new Blob([h], { type: 'text/html;charset=utf-8' }));
+    MD.html = h;
   }).catch(function () {
     if (IS_SNAP && dec) { PASS = ''; MDG.msg = '비밀번호가 맞지 않아요.'; } /* 저장본: 틀리면 다시 묻기 */
     else MD.direct = true;
   }).then(function () { MD.busy = false; if (MD_VIEWS[CUR_VIEW]) showView(); });
+}
+function renderMdFrame(frame, route) {
+  if (!MD.html) { frame.src = MD_URL + '#' + route; return; }
+  var win = frame.contentWindow, doc = frame.contentDocument;
+  if (MD.mounted === doc && doc && doc.body && doc.body.childElementCount) {
+    if (win.location.hash !== '#' + route) {
+      win.history.replaceState(null, '', '#' + route);
+      win.dispatchEvent(new win.PopStateEvent('popstate'));
+    }
+    return;
+  }
+  doc.open();
+  doc.write(MD.html.replace(/<head[^>]*>/i, function(tag) {
+    return tag + '<script>history.replaceState(null,"",' + JSON.stringify('#' + route) + ')<' + '/script>';
+  }));
+  doc.close();
+  MD.mounted = doc;
 }
 function openAds() {
   if (ADS.busy || !PASS) return;
@@ -2103,7 +2120,7 @@ function showView() {
   Object.keys(VIEWS).forEach(function (k) { var el = $('v-' + k); if (el) el.hidden = k !== v; });
   $('v-inf').hidden = !inf; $('v-md').hidden = !md || gate; $('v-ads').hidden = !ads || gate; $('v-gate').hidden = !gate; document.body.classList.toggle('inf', inf || md || ads);
   if (gate) drawGate(); else if (ads) drawAds();
-  if (md && !MD.busy && !snapMdWait()) { $('mdTitle').textContent = 'MD 데일리 › ' + MD_VIEWS[v]; $('mdFrame').setAttribute('src', (MD.url || MD_URL) + '#' + v.slice(3).replace('-', '/')); }
+  if (md && !MD.busy && !snapMdWait()) { $('mdTitle').textContent = 'MD 데일리 › ' + MD_VIEWS[v]; renderMdFrame($('mdFrame'), v.slice(3).replace('-', '/')); }
   if (inf) {
     var sub = v.slice(4), fr = $('infFrame');
     if (!fr.getAttribute('src')) fr.setAttribute('src', INF_URL + '#' + sub);
