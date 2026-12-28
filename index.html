@@ -2199,23 +2199,39 @@ showView();
     else if (e.key === 'Escape') done();
   });
   form.addEventListener('submit', function (e) { e.preventDefault(); if (!inp.value) { inp.focus(); return; } draw(); if (hits[on]) { hits[on].a.click(); done(); } });
-  box.addEventListener('click', function () { setTimeout(done, 0); });
+  var nav = document.getElementById('sideNav');
+  var headers = nav.querySelectorAll('button.ngrp-h');
+  function openOnly(selected) {
+    headers.forEach(function (h) {
+      var open = h === selected;
+      h.parentNode.classList.toggle('fold', !open);
+      h.setAttribute('aria-expanded', String(open));
+    });
+  }
+  function selectLink(link) {
+    var group = link.closest('.ngrp');
+    if (group) openOnly(group.querySelector('button.ngrp-h'));
+  }
+  box.addEventListener('click', function (e) {
+    var result = e.target.closest('a[data-i]');
+    if (result && hits[result.dataset.i]) selectLink(hits[result.dataset.i].a);
+    setTimeout(done, 0);
+  });
   document.addEventListener('click', function (e) { if (!form.contains(e.target)) box.hidden = true; });
-  [].forEach.call(document.querySelectorAll('button.ngrp-h'), function (h, i) {
-    var group = h.parentNode, list = group.querySelector('ul');
+  headers.forEach(function (h, i) {
+    var list = h.parentNode.querySelector('ul');
     if (!list) return;
     if (!list.id) list.id = 'nav-group-' + i;
     h.setAttribute('aria-controls', list.id);
-    function expand(open) {
-      group.classList.toggle('fold', !open);
-      h.setAttribute('aria-expanded', String(open));
-    }
-    expand(!group.classList.contains('fold'));
-    h.addEventListener('click', function () { expand(group.classList.contains('fold')); });
-    list.addEventListener('click', function (e) {
-      if (e.target.closest('a[data-nav]')) expand(true);
+    h.addEventListener('click', function () {
+      openOnly(h.getAttribute('aria-expanded') === 'true' ? null : h);
     });
   });
+  nav.addEventListener('click', function (e) {
+    var link = e.target.closest('a');
+    if (link) selectLink(link);
+  });
+  openOnly(null);
 })();
 </script>
 </body>
