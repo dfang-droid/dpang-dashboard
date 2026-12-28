@@ -1,6 +1,6 @@
 # 디팡 서포터즈 진행현황 대시보드
 
-화면: https://dfangaiai-blip.github.io/dpang-dashboard/
+화면: https://dfang-droid.github.io/dpang-dashboard/
 
 데이터는 디팡 구글 계정의 Apps Script 웹앱(구글시트)에서 불러옵니다. index.html 안 `API_URL` 참고.
 
@@ -10,7 +10,7 @@
 
 ## 인플루언서 관리 대시보드
 
-화면: https://dfangaiai-blip.github.io/dpang-dashboard/influencer/
+화면: https://dfang-droid.github.io/dpang-dashboard/influencer/
 
 디팡 인플루언서(인스타·유튜브·브랜드커넥트·공구) 섭외 현황. 운영 데스크와 같은 Apps Script 웹앱(`infList`·`infSave`·`infImport`·`infDelete`)으로 읽고 저장합니다. 저장 위치는 "디팡 운영 데스크 저장 데이터" 시트의 "협업 인플루언서" 탭이고, 추가·수정·삭제와 연락처 보기는 편집 코드가 필요합니다. Apps Script에 이 기능이 아직 배포되지 않았으면 미리보기 모드로 열립니다.
 
