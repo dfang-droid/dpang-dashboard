@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>서포터즈 진행현황 | 디팡</title>
+<title>디팡 통합 대시보드</title>
+<link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAPoAAAD6AG1e1JrAAACa0lEQVQ4y32Tv2sUQRTH15hGRCFqIwgWQa1y82PPI0rCCXZWIloYsVGU7Mzs/YjhsBCuthQJ2OQfCFZqYxFS2PmjslD8EVSwUM7b3dm9y132x/hmd++Su4gDj52BN5/5vve+a3i8cFoy9LNrEyUZjiXHySB8jqTP0Fuf04dtbs4YsFTTmFCGsc8YrKhuLqi6qTyGYp9jtTs6AquwShK1ZKoOxyHkrLTs0uEUpHIIJC5EVZq+Pg7IlUSgMAwEjjTIE+iVx88eTSFaCUi8Ef8DIDmKdOQgBYAkrpJINYqwp0//C9AXtKoESoNzokuB6LRt8gJAP9RSEc7kSlbCGAC+Sb8CDbXxuivwWsBRqHvkMvRA5zuMXFTL0JNq8fkegI5tuOwzvKmsman0AqfP1P2S6glzVZ89Rm5qoG/Tb2599sg4IJULX0cKOg8dP9Grki+BIC2fk5cuK6z1a6YT1wDAkOxV8Kk9gK7Ixga+kOCDvm+jlQ+3zhzSr2+Uy5O/WGEO6v8K0Xdtc3oHAB3fAjN1BPrtWXg9qWlI3u367AHHQpedxSLJyjIvdGz6Wd41j6WAaBcgYPiSTnJt8uiPwNf1XlpoVasKOO62F+l83pvljWZ5cgTQy+x8VSe0OX3iw0uZW+lHcKRSjZLabpyrpA9Yc1OjU8gVQA8csOybGDrtCHQncyuqgRu3pEDv2oycTMu6ZuwfWjkcNDE1DUmiConDCtXmeZ/WqccH9lX3CgeN8aX0z6Q9PjCS9j/sQUWinditkk8tgW8HNfN49jc2J0YAHswSLmyCdCWtbJTD4Og7xGuP08eufX566P9d6y8+GfGvlA/mSAAAAABJRU5ErkJggg==">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAF8ElEQVRYw71XW4gbZRSOW22rpSiiBRUv4JW1nflnJrtpt+jig1qkLwUjVgqlRZfN/DOTZLfrtmANUp/64IOCD30RSh9krZf60Iei9EVKLYpFizdKWwvby+7mMjNJNslM5njOP4nN1u1mUqkDw5DJP+f//nP5vnNiMbwub3txVZGrB21daTq6HDg6W/J2OfNdndkul3/H31+XU+xdRx94/mI2eSfZg1jsNphKLqNnLMrlGGwvTA5A2ZB9hzNwI9wVg0HdUiDIqgBjWlA3VCjo2lmbs32FEe0RASQX66O7K4C6qU0BGsLTe25EAAg0QC+Qx3z6jn43LCVAMPi/XHJG1RyMS6sEkGRy2ZIAylz+jD5EI5EBLAYIw9G0EVDFDIE4XD5d1gdYVxCuLh+GrEB+0wAWgBG5InvNjAp1k5VmdPZKCCK27H8BcA2I7M9jnlQzynxelzbdEMStAhCGRvYbFnlCvTI9svaZdnLe6hCI5MTc8tGmT3lB9qvp+LFcLtfXLtWbBiASjgs+WDT+85iEASZhYywOTaouTtwSgihb8R3/SsoeARAJNcst97odQGzcvG4qMG/Il2ZNZfLsxIatjiEfoRDQWi+tQtXSTh/fPrxygReiAqDToZGggrdtKH4gvgkBkEfKSE5IRJ5tsqHOWCPDfhlgRWAoPC+tQI1Lmxd4IQoAiiudwDWVk9MZ7aWr2UG5wtn+iikH7WRrpgWZnSCbP4xod5zPhSd1UyxJ9tFGjfhhJvvcxwsqohuAVlzJeP5yWn6sE33J1A4I41xueFhy6IFfIZdc3lojniUrrocMyep0iLyV+GlqqoccoNORCxHAt7T+TK5/eWBuWiGELPPCazCewHVSg0DUzDiU9MTetu05c7C/zNVzSEgUJr+KB6lwqQSj0proAND9JDz4PIdCc3cY3+HbW/F9L8hoJE4NesIYitMuFDZdPufydScrhmLTpjapLOVJeKAG5ovcUxUQCJ+8YLGDMyPaA9Mjm+9yLeV115Btcm/V1Co2V7/BTfaXjXUTqLAf2lz5HgHUCBju0WxJOXkCsDo29lyGdAIfjeEp8nZq3QVUPw/GNZgz5K/ymY3PLkbz9pj0VEnXDjczcSH3NwWgxWwe/S/4HYkG6z3w0CNFS3q/bYeakMB8YgVgBYhnK0yi59C1d3yqotBmvRA1BBQ7ylwYj4NgMoMFNsaQ3Fo04ofaFUGbASzsgERnRO9bFVOxsGLGyIY0B3vY/V0BtIgHXIOdcFLypJ1SDlQt1UXXY5Ipxavm0OP0/fHhmDjpZczski7ttlPsELZ4+6q68mhnyc5l1z9kW6pT0eM/A8DSWkAlQ3qO744CCkib1RxTexUm4lA01U87q2F2p/Ig9oZnYBd5SvHpiYl4yR2V1op1GBbBCYZ2uGIlDnUlIop7g5iNq1taG60kF0/haUoGu3A1PTApOCHZL8hmPsU+oIQktnN0CXNFqlHY6mnli04AFa7yEtfe6ErFmGxN36Ly0bbSmvMtATmKBGTr2nR5dGB7p5EaZ9810oIJm+L7lILcwaCcTvzx28TO1W1vz1iJJ4vp4Xu69gOi7tEgJt3Ji9n197bXFgzNgLcTMMcTOzpDUDXZEcBScwQjKmFLRupnDv4Yy0HfgsS8vl2/URKSvHoopVVDOYuCcsA2pGM1S0PXqjBrqh91hqDI5S0Ye2hYQpyoTJvEiAWupjs9teis0K0M69Ru4/9BSEIeVUHFkP+cnRha3Sm7jsnexPV/YRjQC9KVkrV2dwwiDCeRiIjT0CIGlwA3adIc4VraeFuc2iBIK2bT8aenR7T7QnC5vv8MYDFKpslo3mTVEldfbpcUEJCO+hbvooxnLg0mPTaldqtHwFi7eUN+63pXA0ScC8PRTJkKO5beRjNaj57wsdYBk/BUwRzcM8fXb8mn4g/HernK/wynLNJwSppOpydxAWRLBB8EoitSLiFJ7XXHN6y5YcYvdsE2aRVu/Am61WuN4M0lR/SwGy5gM/IL9gCfI+XutvnQBhi+pn5Rr78BrqdSji2wltUAAAAASUVORK5CYII=">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
 <style>
 :root{--bg:#f5f6f8;--panel:#fff;--soft:#f2f5f4;--line:#e3e6ea;--ink:#222;--muted:#626973;--faint:#8a9099;--green:#e8590c;--green2:#c2410c;--nv:#f76707;--mint:#fff4eb;--mint2:#ffe8d6;--red:#d93a2b;--redsoft:#fdeceb;--amber:#a86200;--ambersoft:#fff3dc;--blue:#2563eb;--bluesoft:#eaf1ff;--r:12px;--shadow:0 1px 3px #0000000a,0 6px 18px #00000009;--sans:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
@@ -810,7 +813,6 @@ function render() {
   var C = prepare(raw); state.C = C;
   $('cohortTitle').textContent = C.name + ' 서포터즈';
   $('heroEb').textContent = '디팡 서포터즈' + (raw.year ? ' · ' + raw.year + '년 ' + (raw.months || '') : '');
-  document.title = C.name + ' 서포터즈 진행현황 | dfang';
   $('sheetUpdated').textContent = raw.sheetUpdated ? fmtTime(raw.sheetUpdated) : '-';
   if (raw.sheetUrl) { $('sheetLink').href = raw.sheetUrl; $('sheetLink').hidden = false; }
   var notes = [];
@@ -1989,10 +1991,10 @@ var IS_SNAP = !!window.__SNAPSHOT__; /* 공유용 저장본은 잠그지 않아�
 var PASS = IS_SNAP ? '' : (function () { try { return sessionStorage.getItem(PASS_KEY) || ''; } catch (e) { return ''; } })();
 var LOCKED = !IS_SNAP && !PASS, booted = false;
 var ADS = { html: '', frame: null, busy: false, msg: '' }, MDG = { need: false, msg: '' };
-var PIN = { busy: false, msg: '' }, MD = { html: '', busy: false, direct: false };
+var PIN = { busy: false, msg: '' }, MD = { url: '', busy: false, direct: false };
 function gateFor(v) { return LOCKED || (v === 'ads' ? !ADS.html : !!MD_VIEWS[v] && (MDG.need || MD.busy || snapMdWait())); }
 /* 공유용 저장본: 비밀번호는 파일에 없어요. 열 때 넣으면 MD 사이트에서 바로 받아 이 화면에서 풀어요. */
-function snapMdWait() { return IS_SNAP && !MD.html && !MD.direct; }
+function snapMdWait() { return IS_SNAP && !MD.url && !MD.direct; }
 function drawGate() {
   var ads = LOCKED || CUR_VIEW === 'ads', wait = ads ? ADS.busy || PIN.busy : MD.busy;
   $('gateBtn').disabled = $('gateIn').disabled = wait;
@@ -2014,7 +2016,7 @@ function unlock(v) {
 /* MD 화면 열기: MD 로그인 페이지와 같은 방법으로 이 브라우저에서 잠금을 풀어 보여 줘요. 항상 MD 사이트의 최신 파일을 읽어요.
    MD에 연결 코드가 있거나 로그인 페이지 구조가 바뀌어 풀지 못하면 MD 사이트를 그대로 열어요(비밀번호를 따로 물을 수 있어요). */
 function openMd() {
-  if (MD.busy || MD.html || MD.direct || !PASS) return;
+  if (MD.busy || MD.url || MD.direct || !PASS) return;
   MD.busy = true;
   var api = window.crypto && crypto.subtle, pass = PASS, dec = false;
   fetch(MD_URL, { credentials: 'omit' }).then(function (r) { if (!r.ok) throw Error(); return r.text(); }).then(function (t) {
@@ -2028,28 +2030,11 @@ function openMd() {
     /* MD 화면이 자기 사이트에 있을 때처럼 데이터 주소를 찾게 해요. */
     var fix = '<script>(function(){var f=window.fetch,M=' + JSON.stringify(MD_URL) + ';window.fetch=function(u,o){if(typeof u==="string")u=/^https:\\/\\/bienmade-daily\\.pages\\.dev\\/api\\/price-comments/.test(u)?M+"api/price-comments":new URL(u,M).href;return f.call(window,u,o)}})()<' + '/script>';
     var h = new TextDecoder().decode(d).replace(/<head[^>]*>|<html[^>]*>/i, function (x) { return x + fix; });
-    MD.html = h;
+    MD.url = URL.createObjectURL(new Blob([h], { type: 'text/html;charset=utf-8' }));
   }).catch(function () {
     if (IS_SNAP && dec) { PASS = ''; MDG.msg = '비밀번호가 맞지 않아요.'; } /* 저장본: 틀리면 다시 묻기 */
     else MD.direct = true;
   }).then(function () { MD.busy = false; if (MD_VIEWS[CUR_VIEW]) showView(); });
-}
-function renderMdFrame(frame, route) {
-  if (!MD.html) { frame.src = MD_URL + '#' + route; return; }
-  var win = frame.contentWindow, doc = frame.contentDocument;
-  if (MD.mounted === doc && doc && doc.body && doc.body.childElementCount) {
-    if (win.location.hash !== '#' + route) {
-      win.history.replaceState(null, '', '#' + route);
-      win.dispatchEvent(new win.PopStateEvent('popstate'));
-    }
-    return;
-  }
-  doc.open();
-  doc.write(MD.html.replace(/<head[^>]*>/i, function(tag) {
-    return tag + '<script>history.replaceState(null,"",' + JSON.stringify('#' + route) + ')<' + '/script>';
-  }));
-  doc.close();
-  MD.mounted = doc;
 }
 function openAds() {
   if (ADS.busy || !PASS) return;
@@ -2107,7 +2092,7 @@ window.addEventListener('message', function (e) {
 });
 function showView() {
   document.body.classList.toggle('locked', LOCKED);
-  if (LOCKED) { document.querySelectorAll('main > .view').forEach(function (n) { n.hidden = n.id !== 'v-gate'; }); document.title = '대시보드 열기 | dfang'; drawGate(); return; }
+  if (LOCKED) { document.querySelectorAll('main > .view').forEach(function (n) { n.hidden = n.id !== 'v-gate'; }); drawGate(); return; }
   if (!booted) { booted = true; load(); openInv(); if (PASS && !ADS.html) openAds(); }
   var v = CUR_VIEW, toMembers = v === 'members'; /* 서포터즈 정보는 진행현황 화면 아래로 합침 */
   if (toMembers) v = CUR_VIEW = 'progress';
@@ -2120,7 +2105,7 @@ function showView() {
   Object.keys(VIEWS).forEach(function (k) { var el = $('v-' + k); if (el) el.hidden = k !== v; });
   $('v-inf').hidden = !inf; $('v-md').hidden = !md || gate; $('v-ads').hidden = !ads || gate; $('v-gate').hidden = !gate; document.body.classList.toggle('inf', inf || md || ads);
   if (gate) drawGate(); else if (ads) drawAds();
-  if (md && !MD.busy && !snapMdWait()) { $('mdTitle').textContent = 'MD 데일리 › ' + MD_VIEWS[v]; renderMdFrame($('mdFrame'), v.slice(3).replace('-', '/')); }
+  if (md && !MD.busy && !snapMdWait()) { $('mdTitle').textContent = 'MD 데일리 › ' + MD_VIEWS[v]; $('mdFrame').setAttribute('src', (MD.url || MD_URL) + '#' + v.slice(3).replace('-', '/')); }
   if (inf) {
     var sub = v.slice(4), fr = $('infFrame');
     if (!fr.getAttribute('src')) fr.setAttribute('src', INF_URL + '#' + sub);
@@ -2128,7 +2113,6 @@ function showView() {
     infShown = v;
   }
   document.querySelectorAll('.side-nav a[data-nav]').forEach(function (a) { a.classList.toggle('cur', a.dataset.nav === v); if (a.dataset.nav === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  document.title = (ads ? '통합 광고 대시보드' : VIEWS[v] || INF_VIEWS[v] || MD_VIEWS[v]) + ' | dfang';
   document.body.classList.remove('side-open'); $('menuBtn').setAttribute('aria-expanded', 'false');
   if (v === 'reviews' && window.revInit) window.revInit();
   if (VIEWS[v] && v !== 'progress' && v !== 'reviews' && state.data) deskRefresh();
